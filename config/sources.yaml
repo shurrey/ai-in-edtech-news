@@ -1,0 +1,163 @@
+# AI in EdTech News Aggregator - Source Configuration
+
+rss_feeds:
+  # EdTech-specific publications
+  edtech:
+    - name: EdSurge
+      url: https://www.edsurge.com/feed
+      category: news
+    - name: THE Journal
+      url: https://thejournal.com/rss-feeds/all-articles.aspx
+      category: news
+    - name: eSchool News
+      url: https://www.eschoolnews.com/feed/
+      category: news
+    - name: eLearning Industry
+      url: https://elearningindustry.com/feed
+      category: news
+    - name: Campus Technology
+      url: https://campustechnology.com/rss-feeds/all-articles.aspx
+      category: news
+
+  # Higher education
+  higher_ed:
+    - name: Higher Ed Dive
+      url: https://www.highereddive.com/feeds/news/
+      category: news
+    - name: Education Week
+      url: https://www.edweek.org/feed
+      category: news
+
+  # Tech news with AI focus
+  tech:
+    - name: MIT Technology Review
+      url: https://www.technologyreview.com/feed/
+      category: tech
+    - name: Wired AI
+      url: https://www.wired.com/feed/tag/ai/latest/rss
+      category: tech
+    - name: The Verge AI
+      url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+      category: tech
+    - name: Ars Technica AI
+      url: https://feeds.arstechnica.com/arstechnica/technology-lab
+      category: tech
+
+  # Institutional and research
+  institutional:
+    - name: EDUCAUSE
+      url: https://er.educause.edu/rss
+      category: institutional
+    - name: Brookings Education
+      url: https://www.brookings.edu/topic/education/feed/
+      category: institutional
+    - name: Pew Research
+      url: https://www.pewresearch.org/feed/
+      category: institutional
+
+  # Newsletters & Substacks (often mirror LinkedIn thought leadership)
+  newsletters:
+    - name: AutomatED
+      url: https://automated.substack.com/feed
+      category: news
+    - name: AI + Education by Lance Eaton
+      url: https://aieducation.substack.com/feed
+      category: opinion
+    - name: The Rundown AI
+      url: https://therundownai.com/feed
+      category: tech
+    - name: One Useful Thing (Ethan Mollick)
+      url: https://www.oneusefulthing.org/feed
+      category: opinion
+    - name: AI Snake Oil
+      url: https://www.aisnakeoil.com/feed
+      category: opinion
+    - name: The Neuron
+      url: https://www.theneurondaily.com/feed
+      category: tech
+
+  # Company blogs
+  company:
+    - name: Google Education Blog
+      url: https://blog.google/outreach-initiatives/education/rss/
+      category: industry
+    - name: Microsoft Education Blog
+      url: https://educationblog.microsoft.com/feed/
+      category: industry
+
+# Reddit configuration
+reddit:
+  subreddits:
+    - edtech
+    - highereducation
+    - artificial
+    - ChatGPT
+    - LocalLLaMA
+    - MachineLearning
+  time_filter: week  # Covers weekend when running M-F
+  sort: top
+  limit_per_subreddit: 10
+  min_score: 10
+
+# arXiv configuration
+arxiv:
+  categories:
+    - cs.CY  # Computers and Society
+    - cs.AI  # Artificial Intelligence
+    - cs.HC  # Human-Computer Interaction
+    - cs.CL  # Computation and Language
+  keywords:
+    - education
+    - learning
+    - teaching
+    - student
+    - classroom
+    - tutoring
+    - pedagogy
+    - curriculum
+    - assessment
+    - e-learning
+  max_results: 50
+  days_back: 3  # Covers weekend when running M-F
+
+# Semantic Scholar configuration
+# Note: Get free API key at https://www.semanticscholar.org/product/api#api-key
+semantic_scholar:
+  fields_of_study:
+    - Education
+    - Computer Science
+  keywords:
+    # Set to empty to disable until you have an API key
+    - artificial intelligence education learning
+  limit: 30
+  days_back: 7
+
+# LinkedIn configuration (public pages only)
+linkedin:
+  company_pages:
+    - khan-academy
+    - duolingo
+    - coursera
+    - edx
+    - openai
+    - anthropic
+  enabled: false  # Requires careful rate limiting
+
+# Scoring and output configuration
+scoring:
+  min_relevance: 0.5
+  top_stories_count: 5
+  total_items: 15
+  categories:
+    - Breaking News
+    - Research & Papers
+    - Industry & Products
+    - Policy & Institutional
+    - Opinion & Analysis
+    - Social Discussion
+
+# Processing configuration
+processing:
+  dedup_threshold: 0.85  # Fuzzy match threshold
+  batch_size: 10  # Articles per Claude API call
+  max_concurrent_requests: 5
